@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOGUE | Premium Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .cart-sidebar { transition: transform 0.3s ease-in-out; }
+        .product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+        .quick-add { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-2xl font-bold tracking-tighter text-black">VOGUE.</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-sm font-medium hover:text-blue-600 transition">Shop All</a>
+                    <a href="#" class="text-sm font-medium hover:text-blue-600 transition">Men</a>
+                    <a href="#" class="text-sm font-medium hover:text-blue-600 transition">Women</a>
+                    <a href="#" class="text-sm font-medium hover:text-blue-600 transition">New Arrivals</a>
+                </div>
+                <div class="flex items-center space-x-5">
+                    <button class="text-gray-600 hover:text-black"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button onclick="toggleCart()" class="text-gray-600 hover:text-black relative">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gray-200 h-[500px] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=2070" alt="Hero Background" class="w-full h-full object-cover opacity-80">
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-xl">
+                <span class="text-sm font-semibold tracking-widest uppercase mb-2 block">Summer Collection 2024</span>
+                <h2 class="text-5xl font-bold leading-tight mb-6">Elevate Your Style with Vogue Essentials</h2>
+                <button class="bg-black text-white px-8 py-3 rounded-none font-medium hover:bg-gray-800 transition">Shop Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h3 class="text-3xl font-bold">Featured Products</h3>
+                <p class="text-gray-500 mt-2">Explore our most popular styles</p>
+            </div>
+            <a href="#" class="text-sm font-semibold border-b-2 border-black pb-1">View All</a>
+        </div>
+
+        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Products will be injected here -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl translate-x-full cart-sidebar flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold">Your Bag</h2>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Cart items go here -->
+            <p id="empty-cart-msg" class="text-gray-500 text-center mt-10">Your bag is currently empty.</p>
+        </div>
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between mb-4">
+                <span class="font-medium">Subtotal</span>
+                <span id="cart-total" class="font-bold">LKR 0.00</span>
+            </div>
+            <button class="w-full bg-black text-white py-4 font-bold hover:bg-gray-800 transition">Checkout Now</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-xl font-bold mb-4">VOGUE.</h2>
+            <p class="text-gray-500 text-sm">© 2024 Vogue Fashion Store. All rights reserved.</p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="#" class="text-gray-400 hover:text-black"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-black"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-black"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Classic White Tee", price: 2450.00, category: "Basics", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=1000" },
+            { id: 2, name: "Urban Denim Jacket", price: 8900.00, category: "Outerwear", img: "https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?auto=format&fit=crop&q=80&w=1000" },
+            { id: 3, name: "Slim Fit Chinos", price: 4200.00, category: "Pants", img: "https://images.unsplash.com/photo-1473966968600-fa804b86d30b?auto=format&fit=crop&q=80&w=1000" },
+            { id: 4, name: "Minimalist Watch", price: 12500.00, category: "Accessories", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1000" },
+            { id: 5, name: "Oversized Hoodie", price: 5800.00, category: "Basics", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=1000" },
+            { id: 6, name: "Leather Chelsea Boots", price: 14500.00, category: "Footwear", img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&q=80&w=1000" },
+            { id: 7, name: "Silk Evening Dress", price: 18900.00, category: "Women", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=1000" },
+            { id: 8, name: "Retro Sunglasses", price: 3500.00, category: "Accessories", img: "https://images.unsplash.com/photo-1511499767390-903390e62bc0?auto=format&fit=crop&q=80&w=1000" }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = products.map(product => `
+                <div class="product-card group relative">
+                    <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden rounded-lg bg-gray-200">
+                        <img src="${product.img}" alt="${product.name}" class="h-[400px] w-full object-cover object-center group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 flex items-end p-4">
+                            <button onclick="addToCart(${product.id})" class="quick-add w-full bg-white text-black py-2 text-sm font-bold shadow-lg hover:bg-black hover:text-white transition">
+                                Add to Bag
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between">
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-700">${product.name}</h3>
+                            <p class="mt-1 text-sm text-gray-500">${product.category}</p>
+                        </div>
+                        <p class="text-sm font-bold">LKR ${product.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+            if (document.getElementById('cart-sidebar').classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+
+            cartCount.innerText = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                cartItems.innerHTML = '';
+            } else {
+                emptyMsg.classList.add('hidden');
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4">
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded" alt="">
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold">${item.name}</h4>
+                            <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold">LKR ${(item.price * item.quantity).toLocaleString()}</p>
+                            <button onclick="removeFromCart(${item.id})" class="text-xs text-red-500 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            cartTotal.innerText = `LKR ${total.toLocaleString()}`;
+        }
+
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
